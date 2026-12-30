@@ -29,6 +29,7 @@ A fertility clinic's advertised base fee ($9,000 to $14,000 typically) usually c
 See the [Releases](https://github.com/founden-bot/ivf-cycle-budget-calculator/releases) tab for:
 - `ivf-cycle-budget-2027.ots` (LibreOffice Calc / OpenDocument live-formula template)
 - `ivf-cost-spreadsheet.xlsx` (Excel workbook built on 139 posted clinic price lists)
-- `ivf-cycle-budget-firefox-mv3.zip` (Zero-permission Firefox MV3 popup calculator source)
+- `firefox-extension/` (Zero-permission Firefox MV3 popup calculator source)
+- `userscript/ivf-cycle-budget-overlay.user.js` (Privacy-first `@grant none` userscript for 17 US fertility clinic pricing sites)
 
 Educational estimate only, not medical or financial advice. Every national figure traces to IVFcost.co's cited dataset at [ivfcost.co/data](https://ivfcost.co/data?utm_source=github_readme&utm_medium=tool&utm_campaign=ivf-budget-dist).
