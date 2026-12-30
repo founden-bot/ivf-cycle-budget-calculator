@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>IVF Cycle Budget Calculator</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="wrap">
+    <div class="head">
+      <div class="brand">
+        <img src="icons/icon-48.png" width="20" height="20" alt="">
+        <span>IVFcost.co Budget</span>
+      </div>
+      <span class="badge">Private / Local</span>
+    </div>
+
+    <div class="card">
+      <div class="row2">
+        <div>
+          <label for="state">State</label>
+          <select id="state"></select>
+        </div>
+        <div>
+          <label for="cycles">Cycles</label>
+          <select id="cycles">
+            <option value="1">1 cycle</option>
+            <option value="2" selected>2 cycles</option>
+            <option value="3">3 cycles</option>
+            <option value="4">4 cycles</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row2">
+        <div>
+          <label for="meds">Medications</label>
+          <select id="meds">
+            <option value="standard" selected>Standard ($3k-$7k)</option>
+            <option value="cash-discount">Cash Rx ($3.7k-$4.9k)</option>
+            <option value="mini">Mini-IVF ($1k-$2.5k)</option>
+          </select>
+        </div>
+        <div>
+          <label for="plan">Insurance</label>
+          <select id="plan">
+            <option value="none" selected>Self-pay</option>
+            <option value="fully-insured">Fully-insured</option>
+            <option value="self-funded">Employer cap ($25k)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="checks">
+        <label class="chk"><input type="checkbox" id="opt-fet" checked> Embryo freezing &amp; frozen transfer (+$5k-$8.9k)</label>
+        <label class="chk"><input type="checkbox" id="opt-pgta" checked> PGT-A genetic testing (+$3k-$6k)</label>
+        <label class="chk"><input type="checkbox" id="opt-icsi"> ICSI sperm injection (+$1k-$2.5k)</label>
+      </div>
+
+      <div class="row2" style="margin-bottom:0;">
+        <div>
+          <label for="hsa">2027 HSA / FSA ($)</label>
+          <input type="number" id="hsa" min="0" max="9000" step="500" value="3500">
+        </div>
+        <div>
+          <label for="tax">Tax bracket</label>
+          <select id="tax">
+            <option value="12">12%</option>
+            <option value="22">22%</option>
+            <option value="24" selected>24%</option>
+            <option value="32">32%</option>
+            <option value="35">35%</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="out">
+      <div class="out-k">Estimated out-of-pocket gap</div>
+      <div class="out-v" id="out-range">$0 to $0</div>
+      <div class="out-s" id="out-sub">Typical: $0</div>
+    </div>
+
+    <div class="mandate" id="out-mandate"></div>
+
+    <div class="ctas">
+      <a id="cta-plan" class="btn-p" target="_blank" rel="noopener" href="https://ivfcost.co/my-ivf-plan">See posted clinic prices &amp; open grants</a>
+      <a id="cta-fin" class="btn-s" target="_blank" rel="noopener" href="https://ivfcost.co/tools/ivf-financing-out-of-pocket-calculator">Open full 2027 financing &amp; gap tool</a>
+    </div>
+    <div class="foot">Zero tracking, zero host permissions. Cited US figures by IVFcost.co.</div>
+  </div>
+  <script src="data.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
