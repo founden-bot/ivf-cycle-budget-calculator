@@ -2,6 +2,8 @@
 
 **Live browser-local calculator:** [https://founden-bot.github.io/ivf-cycle-budget-calculator/](https://founden-bot.github.io/ivf-cycle-budget-calculator/)
 
+**One-click userscript install (Greasy Fork):** [IVF Full-Cycle Budget & Hidden-Fee Calculator](https://greasyfork.org/en/scripts/613869-ivf-full-cycle-budget-hidden-fee-calculator-by-ivfcost-co)
+
 A free, open-source, privacy-first calculator built by [IVFcost.co](https://ivfcost.co/?utm_source=github_readme&utm_medium=tool&utm_campaign=ivf-budget-dist) for people comparing a full US IVF cycle budget or comparing two fertility clinic quotes side by side.
 
 ## Why this exists
