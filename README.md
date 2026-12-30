@@ -1,2 +1,34 @@
-# ivf-cycle-budget-calculator
-Free, privacy-first browser-local 2027 US full-cycle IVF budget calculator, 2-clinic quote comparator, and offline spreadsheet template by IVFcost.co
+# 2027 Full-Cycle IVF Budget & Clinic Quote Calculator (Private, Browser-Local)
+
+**Live browser-local calculator:** [https://founden-bot.github.io/ivf-cycle-budget-calculator/](https://founden-bot.github.io/ivf-cycle-budget-calculator/)
+
+A free, open-source, privacy-first calculator built by [IVFcost.co](https://ivfcost.co/?utm_source=github_readme&utm_medium=tool&utm_campaign=ivf-budget-dist) for people comparing a full US IVF cycle budget or comparing two fertility clinic quotes side by side.
+
+## Why this exists
+
+A fertility clinic's advertised base fee ($9,000 to $14,000 typically) usually covers monitoring, retrieval, lab fertilization, and one fresh transfer. Once stimulation medications ($3,000 to $7,000), anesthesia ($300 to $500), ICSI ($1,000 to $2,500), PGT-A genetic testing ($3,000 to $6,000), embryo freezing ($1,000 to $2,000), and a frozen embryo transfer ($4,000 to $6,900) are included, a single loaded cycle typically lands near **$29,650** (and national multi-cycle data puts typical spend at 2.3 to 2.7 cycles / $40,000 to $60,000).
+
+## Privacy by design
+
+- Runs **100% locally in your browser** (static HTML/CSS/JS, zero backend calls, zero cookies, zero analytics scripts).
+- Nothing you type about your state, coverage, budget, or clinic quotes is ever stored or transmitted.
+- Exports a private `.csv` side-by-side comparison straight from your browser.
+
+## What is included
+
+1. **Full-Cycle IVF Budget Estimator (1 to 4 cycles):** Cited national line-item ranges, 2027 IVF insurance mandate status for all 50 US states + DC (with the 71% ERISA self-funded employer plan caveat), 2027 IRS limits ($3,500 Health FSA, $4,500 self HSA, $9,000 family HSA), federal tax savings estimate, and 60-month financing amortization.
+2. **Side-by-Side 2-Clinic Quote Comparator:** Enter two clinics' headline quotes and toggle which fees are included vs excluded to reveal the true apples-to-apples total and export a CSV.
+3. **Direct handoff to full IVFcost.co tools:**
+   - [My IVF Plan for 2027 (local posted clinic prices, open grants & coverage rules)](https://ivfcost.co/my-ivf-plan?utm_source=github_readme&utm_medium=tool&utm_campaign=ivf-budget-dist)
+   - [IVF Financing & Out-of-Pocket Calculator (full 36/60/84-mo scenarios & cash-lab options)](https://ivfcost.co/tools/ivf-financing-out-of-pocket-calculator?utm_source=github_readme&utm_medium=tool&utm_campaign=ivf-budget-dist)
+   - [Check a Clinic's Written IVF Quote](https://ivfcost.co/ivf-quote-check?utm_source=github_readme&utm_medium=tool&utm_campaign=ivf-budget-dist)
+   - [Printable PDF & Excel Quote Comparison Sheet](https://ivfcost.co/printables/ivf-cost-comparison-sheet?utm_source=github_readme&utm_medium=tool&utm_campaign=ivf-budget-dist)
+
+## Offline spreadsheet template & Firefox add-on
+
+See the [Releases](https://github.com/founden-bot/ivf-cycle-budget-calculator/releases) tab for:
+- `ivf-cycle-budget-2027.ots` (LibreOffice Calc / OpenDocument live-formula template)
+- `ivf-cost-spreadsheet.xlsx` (Excel workbook built on 139 posted clinic price lists)
+- `ivf-cycle-budget-firefox-mv3.zip` (Zero-permission Firefox MV3 popup calculator source)
+
+Educational estimate only, not medical or financial advice. Every national figure traces to IVFcost.co's cited dataset at [ivfcost.co/data](https://ivfcost.co/data?utm_source=github_readme&utm_medium=tool&utm_campaign=ivf-budget-dist).
