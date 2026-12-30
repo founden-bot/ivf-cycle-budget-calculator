@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "IVF Cycle Budget Calculator by IVFcost.co",
+  "short_name": "IVF Budget",
+  "version": "1.0.0",
+  "description": "Private, zero-permission 2027 US IVF full-cycle budget calculator. Estimate base fee, medications, ICSI, PGT-A, FET, state mandates, and 2027 HSA/FSA savings right beside clinic pages.",
+  "homepage_url": "https://ivfcost.co/my-ivf-plan?utm_source=firefox_amo&utm_medium=extension&utm_campaign=ivf-budget-dist",
+  "permissions": [],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "ivf-budget@ivfcost.co",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  },
+  "icons": {
+    "48": "icons/icon-48.png",
+    "96": "icons/icon-96.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "IVF Cycle Budget Calculator",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "48": "icons/icon-48.png",
+      "96": "icons/icon-96.png"
+    }
+  }
+}
