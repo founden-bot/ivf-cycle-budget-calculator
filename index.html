@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2027 Full-Cycle IVF Budget &amp; Clinic Quote Calculator | IVFcost.co</title>
+  <meta name="description" content="Free, private, browser-local 2027 IVF full-cycle budget calculator and 2-clinic quote comparator. Estimate base cycle fees, medications, anesthesia, ICSI, PGT-A, freezing, frozen transfer, state mandates, and 2027 HSA/FSA tax savings using cited US figures.">
+  <link rel="canonical" href="https://founden-bot.github.io/ivf-cycle-budget-calculator/">
+  <meta property="og:title" content="2027 Full-Cycle IVF Budget &amp; Clinic Quote Calculator | IVFcost.co">
+  <meta property="og:description" content="Compare a full IVF cycle budget and compare two clinic quotes side by side privately in your browser. Every figure cited to primary US sources.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://founden-bot.github.io/ivf-cycle-budget-calculator/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "2027 Full-Cycle IVF Budget & Clinic Quote Calculator",
+    "url": "https://founden-bot.github.io/ivf-cycle-budget-calculator/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "publisher": { "@type": "Organization", "name": "IVFcost.co", "url": "https://ivfcost.co" },
+    "description": "Browser-local 2027 US IVF full-cycle cost calculator and 2-clinic quote comparator built from IVFcost.co cited cost components, 51 state mandate rules, and 2027 IRS HSA/FSA limits."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why does a full IVF cycle cost much more than a clinic's headline base price?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A clinic's headline base fee ($9,000 to $14,000 typically) usually covers monitoring, retrieval, lab fertilization, and a fresh transfer. Adding stimulation medications ($3,000 to $7,000), anesthesia ($300 to $500), ICSI ($1,000 to $2,500), PGT-A testing ($3,000 to $6,000), embryo freezing ($1,000 to $2,000), and a frozen embryo transfer ($4,000 to $6,900) brings a loaded cycle close to $29,650."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What are the 2027 IRS HSA and Health FSA limits for IVF expenses?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "For 2027, IRS limits are $3,500 for a Health FSA ($700 max carryover), $4,500 for self-only HSA coverage, and $9,000 for family HSA coverage."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does this calculator store or send my personal health or budget inputs?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Every calculation runs locally in your browser with zero cookies, zero tracking scripts, and zero server uploads."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --primary: #C0304C;
+      --primary-hover: #A1253E;
+      --accent: #E36A88;
+      --bg: #F9F6F6;
+      --card: #FFFFFF;
+      --ink: #1C1917;
+      --muted: #57534E;
+      --border: #E7DFDF;
+      --soft: #FBF1F3;
+      --ok: #166534;
+      --ok-bg: #DCFCE7;
+      --warn: #92400E;
+      --warn-bg: #FEF3C7;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 20px 16px 56px; }
+    header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 18px; border-bottom: 1px solid var(--border); }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-family: 'Fraunces', Georgia, serif; font-size: 1.2rem; font-weight: 700; }
+    .brand-icon { width: 32px; height: 32px; border-radius: 8px; background: rgba(192,48,76,0.1); display: inline-flex; align-items: center; justify-content: center; padding: 4px; }
+    .brand-icon svg { width: 24px; height: 24px; }
+    .privacy-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 0.78rem; color: var(--ok); background: var(--ok-bg); padding: 5px 11px; border-radius: 999px; font-weight: 500; }
+    h1 { font-family: 'Fraunces', Georgia, serif; font-size: clamp(1.65rem, 3.6vw, 2.35rem); line-height: 1.15; letter-spacing: -0.02em; margin: 22px 0 8px; }
+    .lede { max-width: 68ch; color: var(--muted); font-size: 0.98rem; margin: 0 0 18px; }
+    .tabs { display: inline-flex; background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 4px; gap: 4px; margin-bottom: 20px; }
+    .tab { border: 0; background: transparent; color: var(--muted); font-weight: 600; font-size: 0.9rem; padding: 9px 16px; border-radius: 7px; cursor: pointer; font-family: inherit; }
+    .tab[aria-selected="true"] { background: var(--primary); color: #FFFFFF; }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    @media (min-width: 820px) { .grid { grid-template-columns: 1.05fr 0.95fr; align-items: start; } }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+    .card h2 { font-family: 'Fraunces', Georgia, serif; font-size: 1.2rem; margin: 0 0 12px; line-height: 1.25; }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 5px; color: var(--ink); }
+    .field select, .field input[type="number"], .field input[type="text"] { width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.92rem; font-family: inherit; background: #FFFFFF; color: var(--ink); }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip { border: 1px solid var(--border); background: #FFFFFF; color: var(--ink); padding: 7px 11px; border-radius: 8px; font-size: 0.84rem; font-weight: 500; cursor: pointer; font-family: inherit; }
+    .chip.on { border-color: var(--primary); background: var(--soft); color: var(--primary); font-weight: 600; }
+    .toggle-list { display: grid; gap: 8px; margin-top: 6px; }
+    .toggle-item { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; cursor: pointer; }
+    .toggle-item input { margin-top: 3px; accent-color: var(--primary); width: 16px; height: 16px; shrink: 0; }
+    .toggle-meta { flex: 1; min-width: 0; }
+    .toggle-title { font-size: 0.88rem; font-weight: 600; display: block; }
+    .toggle-sub { font-size: 0.78rem; color: var(--muted); display: block; }
+    .mono { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+    .hero-result { background: var(--soft); border: 1px solid rgba(192,48,76,0.22); border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+    .hero-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+    .hero-amount { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: clamp(1.5rem, 3.2vw, 2.05rem); font-weight: 600; color: var(--ink); margin: 4px 0; }
+    .hero-note { font-size: 0.84rem; color: var(--muted); margin: 0; }
+    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .stat-box { border: 1px solid var(--border); border-radius: 10px; padding: 11px 12px; background: #FFFFFF; }
+    .stat-k { font-size: 0.76rem; color: var(--muted); display: block; }
+    .stat-v { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 1rem; font-weight: 600; color: var(--ink); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 8px; }
+    th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--border); }
+    th { font-size: 0.76rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+    td.num, th.num { text-align: right; font-family: 'IBM Plex Mono', ui-monospace, monospace; }
+    .mandate-box { margin-top: 12px; padding: 11px 13px; border-radius: 10px; font-size: 0.83rem; border: 1px solid var(--border); background: #FAF8F8; }
+    .mandate-box.ivf { background: var(--ok-bg); border-color: #BBF7D0; color: #14532D; }
+    .cta-stack { display: grid; gap: 9px; margin-top: 16px; }
+    .btn-primary, .btn-secondary { display: inline-flex; align-items: center; justify-content: center; text-align: center; text-decoration: none; border-radius: 10px; padding: 11px 14px; font-size: 0.88rem; font-weight: 600; cursor: pointer; border: 1px solid transparent; font-family: inherit; }
+    .btn-primary { background: var(--primary); color: #FFFFFF; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary { background: #FFFFFF; color: var(--ink); border-color: var(--border); }
+    .btn-secondary:hover { border-color: var(--primary); color: var(--primary); }
+    .compare-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 720px) { .compare-grid { grid-template-columns: 1fr 1fr; } }
+    .clinic-card { border: 1px solid var(--border); border-radius: 12px; padding: 16px; background: #FFFFFF; }
+    .clinic-line { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 0; border-bottom: 1px solid var(--border); font-size: 0.84rem; }
+    .clinic-line:last-child { border-bottom: 0; }
+    .clinic-line select { width: auto; padding: 4px 8px; font-size: 0.8rem; }
+    .banner-diff { margin-top: 16px; padding: 16px; border-radius: 12px; background: var(--soft); border: 1px solid rgba(192,48,76,0.22); }
+    .hidden { display: none !important; }
+    .sources { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--border); font-size: 0.82rem; color: var(--muted); }
+    .sources a { color: var(--primary); }
+    footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 0.8rem; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+    footer a { color: var(--ink); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="https://ivfcost.co/?utm_source=github_pages&utm_medium=tool&utm_campaign=ivf-budget-dist" target="_blank" rel="noopener">
+        <span class="brand-icon"><svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none" role="img" aria-label="IVFcost.co">
+  <g transform="translate(4.000,11.150) scale(0.100401)">
+    <g transform="translate(-68.524999,499.416324) scale(0.100000,-0.100000)" fill="#C0304C" stroke="none">
+      <path d="M1944 4991 c-33 -4 -65 -10 -71 -14 -5 -3 -43 -11 -84 -17 -108 -17
+-287 -74 -329 -105 -8 -7 -35 -22 -60 -34 -153 -77 -338 -238 -454 -395 -54
+-73 -186 -319 -186 -346 0 -7 -9 -42 -19 -78 -46 -161 -55 -225 -56 -377 0
+-110 4 -166 17 -210 9 -33 21 -80 27 -105 43 -190 175 -449 336 -660 155 -203
+406 -466 590 -620 49 -41 97 -82 105 -91 46 -49 388 -308 565 -428 279 -188
+391 -261 525 -339 30 -18 62 -37 70 -42 34 -22 200 -115 258 -146 35 -18 69
+-37 76 -43 32 -27 197 -101 223 -100 15 0 69 22 118 49 50 27 120 64 156 83
+105 56 419 241 529 312 36 24 86 56 111 71 45 28 128 84 290 196 91 64 110 77
+203 148 39 30 87 66 106 79 19 14 44 33 55 43 11 11 47 41 80 66 33 26 76 61
+95 77 397 348 621 599 818 915 27 44 107 207 117 240 4 14 13 32 20 40 12 13
+30 73 55 180 26 108 40 275 30 364 -25 215 -58 373 -87 407 -7 8 -13 19 -13
+24 0 24 -81 182 -124 243 -226 318 -515 513 -855 577 -41 8 -89 19 -107 25
+-18 6 -97 11 -176 11 -369 1 -710 -125 -1007 -373 -100 -83 -276 -262 -351
+-358 -19 -24 -45 -56 -58 -69 -23 -25 -198 -254 -257 -335 -252 -351 -537
+-643 -740 -756 -33 -18 -66 -38 -73 -43 -19 -15 -108 -46 -177 -62 -33 -8 -73
+-19 -89 -24 -16 -7 -102 -11 -200 -12 -220 0 -326 24 -481 110 -227 125 -417
+363 -486 611 -42 147 -24 377 38 505 77 158 112 210 218 323 83 89 266 212
+314 212 10 0 30 9 44 20 14 11 31 20 39 20 7 0 29 8 48 18 107 56 436 76 575
+35 107 -32 200 -79 293 -148 87 -64 175 -155 223 -230 21 -33 43 -65 48 -71
+15 -19 61 -131 61 -151 0 -29 48 -123 63 -123 7 0 24 19 37 43 43 78 90 113
+138 102 31 -6 76 -70 87 -122 4 -18 12 -33 19 -33 60 0 40 193 -26 257 -27 26
+-35 28 -111 28 -45 0 -87 3 -94 8 -6 4 -28 37 -48 75 -134 243 -425 466 -669
+511 -31 6 -64 14 -74 19 -25 13 -186 21 -258 13z m3206 -179 c52 -11 113 -27
+135 -37 22 -9 54 -23 70 -30 17 -8 52 -23 79 -34 136 -58 392 -280 466 -403
+17 -29 44 -74 60 -100 79 -130 146 -364 156 -548 5 -100 3 -129 -19 -225 -30
+-133 -82 -281 -126 -361 -18 -32 -46 -84 -63 -114 -17 -30 -40 -67 -52 -82
+-43 -53 -56 -72 -56 -80 0 -4 -46 -65 -102 -135 -109 -137 -332 -365 -493
+-503 -54 -47 -106 -92 -114 -100 -16 -15 -88 -73 -181 -144 -25 -19 -70 -54
+-100 -78 -153 -120 -710 -495 -773 -520 -10 -5 -42 -23 -70 -41 -89 -57 -110
+-70 -167 -100 -30 -16 -60 -34 -67 -39 -7 -5 -51 -30 -99 -54 -48 -25 -104
+-55 -124 -67 -44 -25 -21 -34 -358 149 -31 17 -79 43 -107 58 -27 15 -56 33
+-65 40 -8 8 -40 26 -70 41 -30 15 -75 42 -100 59 -51 35 -62 42 -116 74 -62
+35 -335 218 -394 263 -19 14 -91 68 -160 119 -297 222 -602 496 -786 705 -151
+173 -176 205 -267 346 -82 127 -115 186 -146 259 -12 30 -30 69 -38 85 -33 64
+-64 196 -80 331 -15 141 -15 142 7 215 27 89 33 81 48 -61 11 -102 52 -225
+115 -347 87 -167 287 -360 457 -440 136 -64 157 -73 172 -73 9 0 33 -7 54 -17
+50 -21 403 -32 480 -14 450 103 736 336 1224 998 75 103 295 381 319 404 9 9
+48 51 86 94 144 160 339 312 505 391 163 77 226 99 340 118 52 9 106 18 120
+20 60 11 310 -3 400 -22z"/>
+      <path d="M1648 4713 c-16 -2 -28 -11 -28 -19 0 -11 17 -14 78 -14 157 0 309
+-77 363 -183 52 -100 22 -220 -74 -301 -43 -36 -55 -41 -110 -44 -69 -4 -119
+20 -145 68 -13 25 -11 108 3 163 7 27 7 27 -18 16 -32 -14 -67 -102 -67 -168
+0 -144 183 -225 344 -152 139 63 201 153 201 291 -1 106 -22 155 -98 233 -85
+87 -143 109 -297 113 -69 1 -137 0 -152 -3z"/>
+      <path d="M1558 4673 c-21 -5 -24 -23 -4 -23 24 0 46 12 40 21 -5 9 -8 10 -36
+2z"/>
+      <path d="M2616 3721 c-22 -22 -62 -50 -90 -62 -48 -21 -54 -21 -111 -7 -71 17
+-85 14 -85 -16 0 -40 72 -86 163 -103 43 -8 128 31 156 72 28 41 43 112 30
+137 -14 25 -20 23 -63 -21z"/>
+      <path d="M1802 3487 c-55 -56 -99 -70 -197 -61 -65 6 -75 5 -81 -10 -10 -27
+26 -68 87 -98 65 -32 76 -33 126 -10 91 41 148 115 141 184 -4 47 -27 45 -76
+-5z"/>
+      <path d="M2274 3210 c-57 -23 -86 -112 -41 -129 32 -12 55 3 80 55 29 60 11
+94 -39 74z"/>
+    </g>
+  </g>
+</svg></span>
+        <span>IVFcost.co Budget Tool</span>
+      </a>
+      <span class="privacy-pill">100% browser-local: nothing leaves your device</span>
+    </header>
+
+    <h1>Compare a full 2027 IVF cycle budget privately</h1>
+    <p class="lede">
+      A clinic's headline fee is usually only part of the bill. Estimate every line item from cited US sources, check 2027 state mandate and HSA/FSA limits, or put two clinic quotes side by side before you sign.
+    </p>
+
+    <div class="tabs" role="tablist" aria-label="Calculator modes">
+      <button class="tab" id="tab-budget" role="tab" aria-selected="true" aria-controls="panel-budget" type="button">Full-Cycle Budget (1 to 4 Cycles)</button>
+      <button class="tab" id="tab-compare" role="tab" aria-selected="false" aria-controls="panel-compare" type="button">Compare 2 Clinic Quotes</button>
+    </div>
+
+    <section id="panel-budget" role="tabpanel" aria-labelledby="tab-budget">
+      <div class="grid">
+        <div class="card">
+          <h2>Your treatment &amp; coverage inputs</h2>
+          <div class="row2">
+            <div class="field">
+              <label for="state">US state</label>
+              <select id="state"></select>
+            </div>
+            <div class="field">
+              <label for="cycles">Planned retrieval cycles</label>
+              <select id="cycles">
+                <option value="1">1 cycle</option>
+                <option value="2" selected>2 cycles (near US average)</option>
+                <option value="3">3 cycles</option>
+                <option value="4">4 cycles</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="meds">Stimulation medication strategy</label>
+            <select id="meds">
+              <option value="standard" selected>Standard retail / clinic ($3,000 to $7,000 / cycle)</option>
+              <option value="cash-discount">Cash pharmacy discount ($3,677 to $4,900 / cycle)</option>
+              <option value="mini">Mini-IVF / low-stim protocol ($1,000 to $2,500 / cycle)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Optional cycle components</label>
+            <div class="toggle-list">
+              <label class="toggle-item">
+                <input type="checkbox" id="opt-fet" checked>
+                <span class="toggle-meta">
+                  <span class="toggle-title">Embryo freezing &amp; frozen embryo transfer (FET)</span>
+                  <span class="toggle-sub">Standard freeze-all protocol: $1,000-$2,000 freezing + $4,000-$6,900 FET</span>
+                </span>
+              </label>
+              <label class="toggle-item">
+                <input type="checkbox" id="opt-pgta" checked>
+                <span class="toggle-meta">
+                  <span class="toggle-title">PGT-A genetic testing</span>
+                  <span class="toggle-sub">$3,000 to $6,000 per cycle (often billed per embryo)</span>
+                </span>
+              </label>
+              <label class="toggle-item">
+                <input type="checkbox" id="opt-icsi">
+                <span class="toggle-meta">
+                  <span class="toggle-title">ICSI (sperm injection)</span>
+                  <span class="toggle-sub">$1,000 to $2,500 per cycle</span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="plan">Health insurance &amp; employer coverage</label>
+            <select id="plan">
+              <option value="none" selected>Paying out of pocket (no IVF coverage)</option>
+              <option value="fully-insured">Fully-insured plan (state mandate applies if mandated)</option>
+              <option value="self-funded">Self-funded employer plan (ERISA lifetime benefit cap)</option>
+            </select>
+          </div>
+
+          <div class="field hidden" id="cap-wrap">
+            <label for="cap">Employer lifetime fertility benefit cap (USD)</label>
+            <input type="number" id="cap" min="0" max="100000" step="500" value="25000">
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <label for="hsa">2027 HSA / Health FSA applied (USD)</label>
+              <input type="number" id="hsa" min="0" max="9000" step="100" value="3500">
+              <div class="chips" style="margin-top:6px;">
+                <button type="button" class="chip" data-hsa="0">$0</button>
+                <button type="button" class="chip on" data-hsa="3500">$3,500 FSA</button>
+                <button type="button" class="chip" data-hsa="4500">$4,500 HSA</button>
+                <button type="button" class="chip" data-hsa="9000">$9,000 Family</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="tax">Federal tax bracket</label>
+              <select id="tax">
+                <option value="10">10%</option>
+                <option value="12">12%</option>
+                <option value="22">22%</option>
+                <option value="24" selected>24%</option>
+                <option value="32">32%</option>
+                <option value="35">35%</option>
+                <option value="37">37%</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Estimated 2027 full-cycle budget</h2>
+          <div class="hero-result">
+            <div class="hero-label">Estimated out-of-pocket gap (<span id="out-cycles-label">2 cycles</span>)</div>
+            <div class="hero-amount" id="out-oop-range">$0 to $0</div>
+            <p class="hero-note" id="out-oop-typical">Typical net gap: $0</p>
+          </div>
+
+          <div class="stat-grid">
+            <div class="stat-box">
+              <span class="stat-k">Gross total before offsets</span>
+              <span class="stat-v" id="out-gross">$0</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-k">Jump over headline base quote</span>
+              <span class="stat-v" id="out-jump">+0%</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-k">Est. HSA/FSA tax savings</span>
+              <span class="stat-v" id="out-tax-save">$0</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-k">60-mo financing (12.99% APR)</span>
+              <span class="stat-v" id="out-mo60">$0/mo</span>
+            </div>
+          </div>
+
+          <div id="mandate-box" class="mandate-box"></div>
+
+          <table aria-label="Per-cycle cost breakdown">
+            <thead>
+              <tr>
+                <th>Per-cycle line item</th>
+                <th class="num">Low</th>
+                <th class="num">Typical</th>
+                <th class="num">High</th>
+              </tr>
+            </thead>
+            <tbody id="breakdown-body"></tbody>
+          </table>
+
+          <div class="cta-stack">
+            <a id="cta-my-plan" class="btn-primary" target="_blank" rel="noopener" href="https://ivfcost.co/my-ivf-plan">
+              See posted clinic prices &amp; open grants for your state on IVFcost.co
+            </a>
+            <a id="cta-financing" class="btn-secondary" target="_blank" rel="noopener" href="https://ivfcost.co/tools/ivf-financing-out-of-pocket-calculator">
+              Open full financing, state mandate &amp; cash-lab tool on IVFcost.co
+            </a>
+            <a class="btn-secondary" target="_blank" rel="noopener" href="https://ivfcost.co/ivf-quote-check?utm_source=github_pages&utm_medium=tool&utm_campaign=ivf-budget-dist">
+              Already have a clinic quote? Check missing fees on IVFcost.co
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-compare" role="tabpanel" aria-labelledby="tab-compare" class="hidden">
+      <div class="card">
+        <h2>Compare two clinic quotes apples to apples</h2>
+        <p class="lede" style="margin-bottom:14px;">
+          Enter each clinic's advertised base fee and mark what its quote includes. When an item is excluded, this tool adds the cited US typical range so you can see the true all-in difference.
+        </p>
+        <div class="compare-grid">
+          <div class="clinic-card" id="clinic-a-card">
+            <div class="field">
+              <label for="ca-name">Clinic A name</label>
+              <input type="text" id="ca-name" value="Clinic A (lower headline quote)">
+            </div>
+            <div class="field">
+              <label for="ca-base">Headline base IVF quote (USD)</label>
+              <input type="number" id="ca-base" min="0" step="100" value="11500">
+            </div>
+            <div id="ca-lines"></div>
+            <div style="margin-top:12px; padding-top:10px; border-top:1px solid var(--border); display:flex; justify-content:space-between; font-weight:600;">
+              <span>Estimated true all-in total</span>
+              <span class="mono" id="ca-total">$0</span>
+            </div>
+          </div>
+
+          <div class="clinic-card" id="clinic-b-card">
+            <div class="field">
+              <label for="cb-name">Clinic B name</label>
+              <input type="text" id="cb-name" value="Clinic B (all-inclusive package)">
+            </div>
+            <div class="field">
+              <label for="cb-base">Headline base IVF quote (USD)</label>
+              <input type="number" id="cb-base" min="0" step="100" value="16500">
+            </div>
+            <div id="cb-lines"></div>
+            <div style="margin-top:12px; padding-top:10px; border-top:1px solid var(--border); display:flex; justify-content:space-between; font-weight:600;">
+              <span>Estimated true all-in total</span>
+              <span class="mono" id="cb-total">$0</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="banner-diff" id="compare-summary"></div>
+
+        <div class="cta-stack" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));">
+          <button type="button" id="btn-export-csv" class="btn-secondary">Download private CSV comparison</button>
+          <a class="btn-primary" target="_blank" rel="noopener" href="https://ivfcost.co/ivf-quote-check?utm_source=github_pages&utm_medium=tool&utm_campaign=ivf-budget-dist">
+            Check a clinic's written quote on IVFcost.co
+          </a>
+          <a class="btn-secondary" target="_blank" rel="noopener" href="https://ivfcost.co/printables/ivf-cost-comparison-sheet?utm_source=github_pages&utm_medium=tool&utm_campaign=ivf-budget-dist">
+            Get printable PDF &amp; Excel sheet on IVFcost.co
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sources">
+      <strong>Data &amp; methodology:</strong> National cycle ranges (base $9,000-$14,000; stimulation medications $3,000-$7,000; anesthesia $300-$500; ICSI $1,000-$2,500; PGT-A $3,000-$6,000; freezing $1,000-$2,000; frozen transfer $4,000-$6,900) and multi-cycle averages (2.3 to 2.7 cycles, $40,000 to $60,000 total) come from IVFcost.co's cited primary sources (verified 2026-10-29). 2027 IRS limits: $3,500 Health FSA, $4,500 self HSA, $9,000 family HSA. About 71% of covered US workers are in self-funded ERISA employer plans exempt from state IVF mandates. Educational estimate only, not medical or financial advice.
+      See full citations and posted clinic prices at <a href="https://ivfcost.co/data?utm_source=github_pages&utm_medium=tool&utm_campaign=ivf-budget-dist" target="_blank" rel="noopener">ivfcost.co/data</a>.
+    </section>
+
+    <footer>
+      <span>Open-source privacy-first tool by <a href="https://ivfcost.co/?utm_source=github_pages&utm_medium=tool&utm_campaign=ivf-budget-dist" target="_blank" rel="noopener">IVFcost.co</a> (O-mega Enterprise, Inc.)</span>
+      <span><a href="https://github.com/founden-bot/ivf-cycle-budget-calculator" target="_blank" rel="noopener">Source code (MIT)</a></span>
+    </footer>
+  </div>
+
+  <script>
+  (function() {
+    const DATA = {"verifiedOn":"2026-10-29","components":[{"key":"base","label":"Base IVF cycle fee","short":"Base cycle","description":"Monitoring, egg retrieval, lab fertilization, and one fresh transfer: the clinic's headline quote.","low":9000,"typical":11500,"high":14000,"core":true,"defaultOn":true,"sourceName":"Center for Reproduction, Carrot Fertility (composite)","sourceUrl":"https://www.center4reproduction.com/icsi-cost/"},{"key":"meds","label":"Stimulation medications","short":"Medications","description":"The injectable hormones that grow multiple eggs, dosed to your body over the cycle.","low":3000,"typical":5000,"high":7000,"core":false,"defaultOn":true,"sourceName":"Carrot Fertility","sourceUrl":"https://www.get-carrot.com/blog/ivf-cost-understanding-the-expenses-of-in-vitro-fertilization"},{"key":"anesthesia","label":"Anesthesia or sedation","short":"Anesthesia","description":"Sedation for the egg retrieval procedure.","low":300,"typical":400,"high":500,"core":false,"defaultOn":true,"sourceName":"Center for Reproduction","sourceUrl":"https://www.center4reproduction.com/gender-selection-ivf-cost/"},{"key":"icsi","label":"ICSI (sperm injection)","short":"ICSI","description":"An embryologist injects a single sperm directly into each egg, rather than letting fertilization happen in a dish.","low":1000,"typical":1750,"high":2500,"core":false,"defaultOn":false,"sourceName":"Center for Reproduction","sourceUrl":"https://www.center4reproduction.com/icsi-cost/"},{"key":"pgt","label":"PGT-A genetic testing","short":"PGT-A","description":"Screening embryos for chromosomal abnormalities before transfer (biopsy plus genetic lab analysis).","low":3000,"typical":4500,"high":6000,"core":false,"defaultOn":false,"sourceName":"ovu","sourceUrl":"https://ovu.com/fertility-insights/pgt-a-testing-during-ivf-your-guide-to-genetic-screening-success-rates-and-costs"},{"key":"freeze","label":"Embryo freezing (cryopreservation)","short":"Freezing","description":"Cryopreserving surplus embryos so they can be transferred in a later cycle.","low":1000,"typical":1500,"high":2000,"core":false,"defaultOn":true,"sourceName":"Carrot Fertility","sourceUrl":"https://www.get-carrot.com/blog/ivf-cost-understanding-the-expenses-of-in-vitro-fertilization"},{"key":"fet","label":"Frozen embryo transfer (later cycle)","short":"Frozen transfer","description":"The later cycle that thaws and transfers a frozen embryo to actually attempt pregnancy.","low":4000,"typical":5000,"high":6900,"core":false,"defaultOn":true,"sourceName":"CNY Fertility","sourceUrl":"https://www.cnyfertility.com/frozen-embryo-transfer-cost/"}],"multiCycle":{"avgCyclesLow":2.3,"avgCyclesHigh":2.7,"avgTotalSpend":50000,"totalRangeLow":40000,"totalRangeHigh":60000,"sourceName":"FertilityIQ","sourceUrl":"https://www.fertilityiq.com/fertilityiq/ivf-in-vitro-fertilization/costs-of-ivf"},"coverageFacts":{"mandateOutOfPocketLow":2000,"mandateOutOfPocketHigh":7000,"selfFundedWorkerPct":71,"employerMedianCap":20000},"limits2027":{"hsaSelf":4500,"hsaFamily":9000,"fsa":3500,"fsaCarryover":700,"hdhpMinDeductibleSelf":1750,"hdhpMinDeductibleFamily":3500,"hdhpMaxOopSelf":8700,"hdhpMaxOopFamily":17400,"exceptedHra":2250},"states":[{"code":"AL","name":"Alabama","slug":"alabama","kind":"none","note":"","summary":""},{"code":"AK","name":"Alaska","slug":"alaska","kind":"none","note":"","summary":""},{"code":"AZ","name":"Arizona","slug":"arizona","kind":"none","note":"","summary":""},{"code":"AR","name":"Arkansas","slug":"arkansas","kind":"ivf","note":"Fully-insured plans must cover IVF (lifetime maximum applies).","summary":"Individual and group policies that include maternity benefits must cover IVF, up to a $15,000 lifetime maximum. HMOs are exempt, and the law requires the patient's eggs to be fertilized with a spouse's sperm."},{"code":"CA","name":"California","slug":"california","kind":"ivf","note":"New for 2026: SB 729 requires large-group fully-insured plans to cover IVF.","summary":"Under SB 729, large-group fully-insured plans (more than 100 employees) must cover infertility diagnosis and treatment, including up to three completed egg retrievals with unlimited embryo transfers. Small-group plans only have to offer infertility coverage, and the state employees' plan (CalPERS) follows from July 1, 2027. California has asked the federal government to let it add IVF to individual and small-group plans; on December 24, 2026 that had not been approved."},{"code":"CO","name":"Colorado","slug":"colorado","kind":"ivf","note":"Fully-insured large-group plans must cover fertility, including IVF.","summary":"Large-group plans (more than 100 employees) issued or renewed since January 1, 2023 must cover infertility diagnosis and treatment, including three completed egg retrievals with unlimited embryo transfers. Individual and small-group plans are exempt for now."},{"code":"CT","name":"Connecticut","slug":"connecticut","kind":"ivf","note":"Fully-insured plans must cover IVF (cycle limits apply).","summary":"Fully-insured plans must cover infertility treatment for people covered for at least 12 months, including up to two IVF cycles, four cycles of ovulation induction and three of IUI over a lifetime. Public Act 26-33 (signed May 28, 2026) widens the definition of infertility from January 1, 2027, adding among other things a six-month period for people whose age warrants it and the need for donor gametes, donor embryos or a gestational surrogate; it does not change the cycle limits."},{"code":"DE","name":"Delaware","slug":"delaware","kind":"ivf","note":"Fully-insured plans must cover IVF.","summary":"Individual and group policies must cover fertility care including IVF: up to six completed egg retrievals with unlimited embryo transfers, with retrievals before age 45. Employers with fewer than 50 employees are exempt."},{"code":"DC","name":"District of Columbia","slug":"district-of-columbia","kind":"ivf","note":"Fully-insured plans must cover IVF.","summary":"Since January 1, 2025, individual, small-group and large-group plans must cover infertility diagnosis and treatment, including at least three complete egg retrievals with unlimited embryo transfers."},{"code":"FL","name":"Florida","slug":"florida","kind":"public","note":"","summary":"Florida's only fertility coverage law reaches the state employees' group health plan, not private plans."},{"code":"GA","name":"Georgia","slug":"georgia","kind":"preservation","note":"","summary":""},{"code":"HI","name":"Hawaii","slug":"hawaii","kind":"ivf","note":"Fully-insured plans must cover a round of IVF under set conditions.","summary":"Individual and group plans must cover one IVF cycle for a patient with at least a five-year history of infertility or a qualifying condition such as endometriosis or blocked fallopian tubes, using a spouse's sperm."},{"code":"ID","name":"Idaho","slug":"idaho","kind":"none","note":"","summary":""},{"code":"IL","name":"Illinois","slug":"illinois","kind":"ivf","note":"Fully-insured group plans of every size must cover IVF since January 2026.","summary":"Since January 1, 2026, every fully-insured group plan that covers pregnancy must cover infertility diagnosis and treatment whatever the employer's size, including IVF, surgical sperm retrieval and genetic testing of embryos (PGT-A, PGT-SR and PGT-M). Until then groups of 25 or fewer were exempt. You can qualify as a single person, or as a couple who cannot have a child without medical help. Care has to be at a clinic in the Society for Assisted Reproductive Technology. The law's limit of four completed egg retrievals, plus two more after a live birth, was written for policies through 2025, so ask your plan which limit it uses. Religious organizations can leave the coverage out."},{"code":"IN","name":"Indiana","slug":"indiana","kind":"none","note":"","summary":""},{"code":"IA","name":"Iowa","slug":"iowa","kind":"none","note":"","summary":""},{"code":"KS","name":"Kansas","slug":"kansas","kind":"none","note":"","summary":""},{"code":"KY","name":"Kentucky","slug":"kentucky","kind":"preservation","note":"","summary":""},{"code":"LA","name":"Louisiana","slug":"louisiana","kind":"infertility","note":"","summary":"Plans may not exclude diagnosis and treatment of a correctable medical condition just because it causes infertility, but the law does not require coverage of IVF, fertility drugs or other assisted reproduction."},{"code":"ME","name":"Maine","slug":"maine","kind":"ivf","note":"Fully-insured plans must cover fertility care, including IVF.","summary":"Since January 1, 2024, health plans must cover fertility diagnostic care and fertility treatment, including IVF, with no waiting period and no extra limits when you use donor eggs, donor sperm, donor embryos or a surrogate."},{"code":"MD","name":"Maryland","slug":"maryland","kind":"ivf","note":"Fully-insured plans must cover IVF (conditions apply).","summary":"Individual and group policies that cover pregnancy must cover three IVF attempts per live birth, up to a $100,000 lifetime maximum, after a year of trying or with a qualifying condition such as endometriosis or blocked fallopian tubes. Small-employer policies are outside the rule where IVF is not one of the state's essential health benefits, and religious organizations can leave it out."},{"code":"MA","name":"Massachusetts","slug":"massachusetts","kind":"ivf","note":"One of the broadest IVF mandates; fully-insured plans must cover it.","summary":"Insurers that cover pregnancy must cover infertility diagnosis and treatment, including IVF, ICSI and egg freezing, with no cycle limit or lifetime dollar cap in the law."},{"code":"MI","name":"Michigan","slug":"michigan","kind":"none","note":"","summary":""},{"code":"MN","name":"Minnesota","slug":"minnesota","kind":"none","note":"","summary":""},{"code":"MS","name":"Mississippi","slug":"mississippi","kind":"none","note":"","summary":""},{"code":"MO","name":"Missouri","slug":"missouri","kind":"none","note":"","summary":""},{"code":"MT","name":"Montana","slug":"montana","kind":"infertility","note":"","summary":"HMOs must cover infertility services as part of basic health care; no state law requires other plans to cover IVF."},{"code":"NE","name":"Nebraska","slug":"nebraska","kind":"none","note":"","summary":""},{"code":"NV","name":"Nevada","slug":"nevada","kind":"preservation","note":"","summary":""},{"code":"NH","name":"New Hampshire","slug":"new-hampshire","kind":"ivf","note":"Fully-insured plans must cover fertility care, including IVF.","summary":"Group plans must cover infertility diagnosis and medically necessary fertility treatment, with no limits based only on number of attempts, dollar amounts or age; limits must follow clinical guidelines. The medical side of getting donor eggs, sperm or embryos is included. Plans bought through the small-business exchange (SHOP) are outside the rule."},{"code":"NJ","name":"New Jersey","slug":"new-jersey","kind":"ivf","note":"Fully-insured plans must cover IVF (cycle limits apply).","summary":"Group plans and HMOs that cover pregnancy, and the state employee programs, must cover infertility treatment including IVF: four completed egg retrievals with unlimited embryo transfers. Groups of 50 or fewer are exempt, and a religious employer can leave IVF out."},{"code":"NM","name":"New Mexico","slug":"new-mexico","kind":"none","note":"","summary":""},{"code":"NY","name":"New York","slug":"new-york","kind":"ivf","note":"Large-group fully-insured plans must cover IVF (up to 3 cycles).","summary":"Large-group plans (100 or more employees) must cover up to three IVF cycles, and group policies must cover infertility diagnosis. Individual and small-group plans do not have to cover IVF."},{"code":"NC","name":"North Carolina","slug":"north-carolina","kind":"none","note":"","summary":""},{"code":"ND","name":"North Dakota","slug":"north-dakota","kind":"none","note":"","summary":""},{"code":"OH","name":"Ohio","slug":"ohio","kind":"infertility","note":"","summary":"HMOs must cover medically necessary infertility services, such as diagnosis and surgery to correct a reproductive condition. IVF may be covered but is not required."},{"code":"OK","name":"Oklahoma","slug":"oklahoma","kind":"preservation","note":"","summary":""},{"code":"OR","name":"Oregon","slug":"oregon","kind":"none","note":"","summary":""},{"code":"PA","name":"Pennsylvania","slug":"pennsylvania","kind":"none","note":"","summary":""},{"code":"RI","name":"Rhode Island","slug":"rhode-island","kind":"ivf","note":"Fully-insured plans must cover IVF (lifetime cap applies).","summary":"Insurers and HMOs that cover pregnancy must cover infertility diagnosis and treatment for women aged 25 to 42, with a $100,000 cap and up to a 20% co-payment."},{"code":"SC","name":"South Carolina","slug":"south-carolina","kind":"none","note":"","summary":""},{"code":"SD","name":"South Dakota","slug":"south-dakota","kind":"none","note":"","summary":""},{"code":"TN","name":"Tennessee","slug":"tennessee","kind":"none","note":"","summary":""},{"code":"TX","name":"Texas","slug":"texas","kind":"offer","note":"","summary":"Each employer decides whether its group plan includes the IVF benefit, and the law sets conditions for it, such as a five-year history of infertility or a qualifying diagnosis."},{"code":"UT","name":"Utah","slug":"utah","kind":"public","note":"","summary":"Utah's laws reach public programs only. The state's Public Employees' Health Plan pays $4,000 toward each IVF or other assisted reproduction cycle, less the plan's usual cost sharing (a pilot from 2018, permanent since July 2024). That plan and Medicaid also cover IVF with genetic testing when both partners carry the trait for the same one of five serious inherited conditions, such as cystic fibrosis or sickle cell anemia."},{"code":"VT","name":"Vermont","slug":"vermont","kind":"none","note":"","summary":""},{"code":"VA","name":"Virginia","slug":"virginia","kind":"none","note":"","summary":""},{"code":"WA","name":"Washington","slug":"washington","kind":"none","note":"","summary":""},{"code":"WV","name":"West Virginia","slug":"west-virginia","kind":"infertility","note":"","summary":"HMOs must cover infertility services as part of basic health care; no state law requires other plans to cover IVF."},{"code":"WI","name":"Wisconsin","slug":"wisconsin","kind":"none","note":"","summary":""},{"code":"WY","name":"Wyoming","slug":"wyoming","kind":"none","note":"","summary":""}]};
+    const UTM = "utm_source=github_pages&utm_medium=tool&utm_campaign=ivf-budget-dist";
+    const MED_TIERS = {
+      standard: { label: "Stimulation medications (standard)", low: 3000, typical: 5000, high: 7000 },
+      "cash-discount": { label: "Stimulation medications (cash pharmacy)", low: 3677, typical: 4100, high: 4900 },
+      mini: { label: "Stimulation medications (mini-IVF)", low: 1000, typical: 1750, high: 2500 }
+    };
+    const byKey = Object.fromEntries(DATA.components.map(c => [c.key, c]));
+    const usd = n => "$" + Math.round(n).toLocaleString("en-US");
+    const amort = (p, apr, mo) => {
+      if (p <= 0 || mo <= 0) return 0;
+      const r = apr / 100 / 12;
+      const f = Math.pow(1 + r, mo);
+      return Math.round((p * r * f) / (f - 1));
+    };
+
+    // Populate state selector
+    const stateSel = document.getElementById("state");
+    DATA.states.forEach(s => {
+      const o = document.createElement("option");
+      o.value = s.code;
+      o.textContent = s.name + (s.kind === "ivf" ? " (IVF mandate)" : "");
+      if (s.code === "CA") o.selected = true;
+      stateSel.appendChild(o);
+    });
+
+    // Tab switching
+    const tabs = [
+      ["tab-budget", "panel-budget"],
+      ["tab-compare", "panel-compare"]
+    ];
+    tabs.forEach(([tid, pid]) => {
+      document.getElementById(tid).addEventListener("click", () => {
+        tabs.forEach(([t2, p2]) => {
+          const on = t2 === tid;
+          document.getElementById(t2).setAttribute("aria-selected", String(on));
+          document.getElementById(p2).classList.toggle("hidden", !on);
+        });
+      });
+    });
+
+    // HSA preset chips
+    const hsaInput = document.getElementById("hsa");
+    const chips = Array.from(document.querySelectorAll(".chip[data-hsa]"));
+    function syncChips() {
+      const v = Number(hsaInput.value) || 0;
+      chips.forEach(ch => ch.classList.toggle("on", Number(ch.dataset.hsa) === v));
+    }
+    chips.forEach(ch => ch.addEventListener("click", () => {
+      hsaInput.value = ch.dataset.hsa;
+      syncChips();
+      renderBudget();
+    }));
+
+    function renderBudget() {
+      const st = DATA.states.find(s => s.code === stateSel.value) || DATA.states[0];
+      const cycles = Math.max(1, Math.min(4, Number(document.getElementById("cycles").value) || 2));
+      const medKey = document.getElementById("meds").value;
+      const meds = MED_TIERS[medKey] || MED_TIERS.standard;
+      const includeFet = document.getElementById("opt-fet").checked;
+      const includePgta = document.getElementById("opt-pgta").checked;
+      const includeIcsi = document.getElementById("opt-icsi").checked;
+      const plan = document.getElementById("plan").value;
+      const capWrap = document.getElementById("cap-wrap");
+      capWrap.classList.toggle("hidden", plan !== "self-funded");
+      const cap = Math.max(0, Math.min(100000, Number(document.getElementById("cap").value) || 0));
+      const hsa = Math.max(0, Math.min(DATA.limits2027.hsaFamily, Number(hsaInput.value) || 0));
+      const tax = Number(document.getElementById("tax").value) || 24;
+
+      const items = [
+        { label: byKey.base.label, low: byKey.base.low, typical: byKey.base.typical, high: byKey.base.high },
+        meds,
+        { label: byKey.anesthesia.label, low: byKey.anesthesia.low, typical: byKey.anesthesia.typical, high: byKey.anesthesia.high }
+      ];
+      if (includeIcsi) items.push(byKey.icsi);
+      if (includePgta) items.push(byKey.pgt);
+      if (includeFet) { items.push(byKey.freeze); items.push(byKey.fet); }
+
+      const perLow = items.reduce((a, b) => a + b.low, 0);
+      const perTyp = items.reduce((a, b) => a + b.typical, 0);
+      const perHigh = items.reduce((a, b) => a + b.high, 0);
+
+      const grossLow = perLow * cycles;
+      const grossTyp = perTyp * cycles;
+      const grossHigh = perHigh * cycles;
+
+      const mandateApplies = plan === "fully-insured" && st.kind === "ivf";
+      let offLow = 0, offTyp = 0, offHigh = 0;
+      if (mandateApplies) {
+        const mLow = DATA.coverageFacts.mandateOutOfPocketLow * cycles;
+        const mMid = Math.round(((DATA.coverageFacts.mandateOutOfPocketLow + DATA.coverageFacts.mandateOutOfPocketHigh) / 2) * cycles);
+        const mHigh = DATA.coverageFacts.mandateOutOfPocketHigh * cycles;
+        offLow = Math.max(0, grossLow - mLow);
+        offTyp = Math.max(0, grossTyp - mMid);
+        offHigh = Math.max(0, grossHigh - mHigh);
+      } else if (plan === "self-funded" && cap > 0) {
+        offLow = Math.min(grossLow, cap);
+        offTyp = Math.min(grossTyp, cap);
+        offHigh = Math.min(grossHigh, cap);
+      }
+
+      const afterLow = Math.max(0, grossLow - offLow);
+      const afterTyp = Math.max(0, grossTyp - offTyp);
+      const afterHigh = Math.max(0, grossHigh - offHigh);
+
+      const appliedTyp = Math.min(afterTyp, hsa);
+      const taxSave = Math.round(appliedTyp * (tax / 100));
+      const oopLow = Math.max(0, afterLow - Math.min(afterLow, hsa));
+      const oopTyp = Math.max(0, afterTyp - appliedTyp);
+      const oopHigh = Math.max(0, afterHigh - Math.min(afterHigh, hsa));
+      const jumpPct = Math.round(((perTyp - byKey.base.typical) / byKey.base.typical) * 100);
+
+      document.getElementById("out-cycles-label").textContent = cycles === 1 ? "1 cycle" : cycles + " cycles";
+      document.getElementById("out-oop-range").textContent = usd(oopLow) + " to " + usd(oopHigh);
+      document.getElementById("out-oop-typical").textContent =
+        "Typical net gap: " + usd(oopTyp) + " (per-cycle typical before offsets: " + usd(perTyp) + ")";
+      document.getElementById("out-gross").textContent = usd(grossTyp);
+      document.getElementById("out-jump").textContent = "+" + jumpPct + "%";
+      document.getElementById("out-tax-save").textContent = usd(taxSave);
+      document.getElementById("out-mo60").textContent = usd(amort(oopTyp, 12.99, 60)) + "/mo";
+
+      const mBox = document.getElementById("mandate-box");
+      mBox.className = "mandate-box" + (st.kind === "ivf" ? " ivf" : "");
+      const mLead = st.kind === "ivf"
+        ? st.name + " has an IVF coverage mandate for qualifying fully-insured plans."
+        : st.name + " does not mandate IVF coverage on standard health plans.";
+      mBox.textContent = mLead + " " + (st.note || "About " + DATA.coverageFacts.selfFundedWorkerPct + "% of covered US workers are in self-funded ERISA plans exempt from state mandates.");
+
+      const tbody = document.getElementById("breakdown-body");
+      tbody.innerHTML = "";
+      items.forEach(it => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = "<td>" + it.label + "</td><td class=\"num\">" + usd(it.low) + "</td><td class=\"num\">" + usd(it.typical) + "</td><td class=\"num\">" + usd(it.high) + "</td>";
+        tbody.appendChild(tr);
+      });
+      const totTr = document.createElement("tr");
+      totTr.style.fontWeight = "600";
+      totTr.innerHTML = "<td>1-cycle subtotal</td><td class=\"num\">" + usd(perLow) + "</td><td class=\"num\">" + usd(perTyp) + "</td><td class=\"num\">" + usd(perHigh) + "</td>";
+      tbody.appendChild(totTr);
+
+      // Update pre-filled IVFcost.co deep links
+      const payParam = plan === "self-funded" ? "work" : (plan === "fully-insured" ? "own" : "self");
+      document.getElementById("cta-my-plan").href =
+        "https://ivfcost.co/my-ivf-plan?place=" + encodeURIComponent(st.slug) +
+        "&pay=" + payParam + "&stage=start&" + UTM;
+
+      const finQs = new URLSearchParams({
+        state: st.slug,
+        cycles: String(cycles),
+        pgta: includePgta ? "1" : "0",
+        icsi: includeIcsi ? "1" : "0",
+        fet: includeFet ? "1" : "0",
+        meds: medKey,
+        plan: plan,
+        cap: String(cap),
+        hsa: String(hsa),
+        tax: String(tax)
+      });
+      document.getElementById("cta-financing").href =
+        "https://ivfcost.co/tools/ivf-financing-out-of-pocket-calculator?" + finQs.toString() + "&" + UTM;
+    }
+
+    ["state", "cycles", "meds", "opt-fet", "opt-pgta", "opt-icsi", "plan", "cap", "hsa", "tax"].forEach(id => {
+      document.getElementById(id).addEventListener("input", () => { syncChips(); renderBudget(); });
+      document.getElementById(id).addEventListener("change", () => { syncChips(); renderBudget(); });
+    });
+    renderBudget();
+
+    // ---------------------------------------------------------------------
+    // Mode 2: Side-by-Side 2-Clinic Quote Comparator
+    // ---------------------------------------------------------------------
+    const ADDONS = [
+      { key: "meds", label: "Stimulation medications", typical: 5000, defaultA: "excluded", defaultB: "excluded" },
+      { key: "anesthesia", label: "Anesthesia / sedation", typical: 400, defaultA: "excluded", defaultB: "included" },
+      { key: "icsi", label: "ICSI fertilization", typical: 1750, defaultA: "excluded", defaultB: "included" },
+      { key: "pgt", label: "PGT-A biopsy & lab analysis", typical: 4500, defaultA: "excluded", defaultB: "excluded" },
+      { key: "freeze", label: "Embryo freezing", typical: 1500, defaultA: "excluded", defaultB: "included" },
+      { key: "fet", label: "First frozen embryo transfer", typical: 5000, defaultA: "excluded", defaultB: "included" }
+    ];
+
+    function buildClinicLines(prefix, targetId) {
+      const box = document.getElementById(targetId);
+      ADDONS.forEach(a => {
+        const def = prefix === "ca" ? a.defaultA : a.defaultB;
+        const row = document.createElement("div");
+        row.className = "clinic-line";
+        row.innerHTML =
+          "<span>" + a.label + " <span class=\"mono\" style=\"color:#57534E;font-size:0.76rem;\">(+" + usd(a.typical) + " if extra)</span></span>" +
+          "<select id=\"" + prefix + "-" + a.key + "\">" +
+          "<option value=\"included\"" + (def === "included" ? " selected" : "") + ">Included ($0)</option>" +
+          "<option value=\"excluded\"" + (def === "excluded" ? " selected" : "") + ">Extra (+" + usd(a.typical) + ")</option>" +
+          "<option value=\"skip\">Not needed ($0)</option>" +
+          "</select>";
+        box.appendChild(row);
+      });
+    }
+    buildClinicLines("ca", "ca-lines");
+    buildClinicLines("cb", "cb-lines");
+
+    function calcClinic(prefix) {
+      const name = document.getElementById(prefix + "-name").value.trim() || (prefix === "ca" ? "Clinic A" : "Clinic B");
+      const base = Math.max(0, Number(document.getElementById(prefix + "-base").value) || 0);
+      let extra = 0;
+      const details = [];
+      ADDONS.forEach(a => {
+        const v = document.getElementById(prefix + "-" + a.key).value;
+        const cost = v === "excluded" ? a.typical : 0;
+        extra += cost;
+        details.push({ label: a.label, status: v, cost });
+      });
+      return { name, base, extra, total: base + extra, details };
+    }
+
+    function renderCompare() {
+      const a = calcClinic("ca");
+      const b = calcClinic("cb");
+      document.getElementById("ca-total").textContent = usd(a.total);
+      document.getElementById("cb-total").textContent = usd(b.total);
+      const diff = Math.abs(a.total - b.total);
+      const sum = document.getElementById("compare-summary");
+      if (diff === 0) {
+        sum.innerHTML = "<strong>Both clinics land at the same estimated all-in total (" + usd(a.total) + ").</strong> Check whether medications, PGT-A per-embryo fees, or yearly storage differ on their written fee sheets.";
+      } else {
+        const cheaper = a.total < b.total ? a : b;
+        const pricier = a.total < b.total ? b : a;
+        const headlineFlip = cheaper.base > pricier.base
+          ? " Even though " + pricier.name + " advertises a lower base quote (" + usd(pricier.base) + " vs " + usd(cheaper.base) + "), excluded fees flip the real total."
+          : "";
+        sum.innerHTML = "<strong>" + cheaper.name + " is estimated " + usd(diff) + " lower all in</strong> (" + usd(cheaper.total) + " vs " + usd(pricier.total) + ")." + headlineFlip;
+      }
+    }
+
+    document.getElementById("panel-compare").addEventListener("input", renderCompare);
+    document.getElementById("panel-compare").addEventListener("change", renderCompare);
+    renderCompare();
+
+    document.getElementById("btn-export-csv").addEventListener("click", () => {
+      const a = calcClinic("ca");
+      const b = calcClinic("cb");
+      const rows = [
+        ["Line item", a.name, b.name],
+        ["Headline base quote", a.base, b.base],
+        ...ADDONS.map((ad, i) => [ad.label, a.details[i].cost, b.details[i].cost]),
+        ["Estimated true all-in total", a.total, b.total],
+        ["", "", ""],
+        ["Compare real posted US clinic prices & grants", "https://ivfcost.co/my-ivf-plan?" + UTM, ""],
+        ["Check a clinic's written quote line by line", "https://ivfcost.co/ivf-quote-check?" + UTM, ""]
+      ];
+      const csv = rows.map(r => r.map(v => "\"" + String(v).replace(/"/g, "\"\"") + "\"").join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "ivf-clinic-quote-comparison-2027.csv";
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+  })();
+  </script>
+</body>
+</html>
