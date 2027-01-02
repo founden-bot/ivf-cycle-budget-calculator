@@ -21,6 +21,7 @@ A fertility clinic's advertised base fee ($9,000 to $14,000 typically) usually c
 1. **Full-Cycle IVF Budget Estimator (1 to 4 cycles):** Cited national line-item ranges, 2027 IVF insurance mandate status for all 50 US states + DC (with the 71% ERISA self-funded employer plan caveat), 2027 IRS limits ($3,500 Health FSA, $4,500 self HSA, $9,000 family HSA), federal tax savings estimate, and 60-month financing amortization.
 2. **Side-by-Side 2-Clinic Quote Comparator:** Enter two clinics' headline quotes and toggle which fees are included vs excluded to reveal the true apples-to-apples total and export a CSV.
 3. **Direct handoff to full IVFcost.co tools:**
+   - [2027 IVF Funding & Pre-Clinic Workup Plan (soft-pull financing checks, 15% to 20% off Quest baseline labs, 50-state doctor orders & support)](https://ivfcost.co/tools/2027-ivf-funding-and-workup-plan?utm_source=github_readme&utm_medium=tool&utm_campaign=ivf-budget-dist)
    - [My IVF Plan for 2027 (local posted clinic prices, open grants & coverage rules)](https://ivfcost.co/my-ivf-plan?utm_source=github_readme&utm_medium=tool&utm_campaign=ivf-budget-dist)
    - [IVF Financing & Out-of-Pocket Calculator (full 36/60/84-mo scenarios & cash-lab options)](https://ivfcost.co/tools/ivf-financing-out-of-pocket-calculator?utm_source=github_readme&utm_medium=tool&utm_campaign=ivf-budget-dist)
    - [Check a Clinic's Written IVF Quote](https://ivfcost.co/ivf-quote-check?utm_source=github_readme&utm_medium=tool&utm_campaign=ivf-budget-dist)
