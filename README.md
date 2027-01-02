@@ -39,3 +39,12 @@ See the [Releases](https://github.com/founden-bot/ivf-cycle-budget-calculator/re
 - `userscript/ivf-cycle-budget-overlay.user.js` (Privacy-first `@grant none` userscript for 17 US fertility clinic pricing sites)
 
 Educational estimate only, not medical or financial advice. Every national figure traces to IVFcost.co's cited dataset at [ivfcost.co/data](https://ivfcost.co/data?utm_source=github_readme&utm_medium=tool&utm_campaign=ivf-budget-dist).
+
+## New for January 2027: 50-State + DC IVF Cost & Medication Cash-Price Explorer
+
+- **Interactive 50-State + DC Explorer:** [https://founden-bot.github.io/ivf-cycle-budget-calculator/state-costs-2027/](https://founden-bot.github.io/ivf-cycle-budget-calculator/state-costs-2027/)
+- **Full 50-State + DC & Medication Breakdown (Markdown):** [state-costs-2027/README.md](state-costs-2027/README.md)
+- **Verified 2027 PDF Report (CC BY 4.0):** [2027-us-ivf-cost-by-state-and-medication-report.pdf](https://founden-bot.github.io/ivf-cycle-budget-calculator/downloads/2027-us-ivf-cost-by-state-and-medication-report.pdf)
+- **4-Sheet Excel Workbook:** [2027-us-ivf-cost-by-state-and-medications.xlsx](https://founden-bot.github.io/ivf-cycle-budget-calculator/downloads/2027-us-ivf-cost-by-state-and-medications.xlsx)
+- **Raw CSV & JSON Datasets:** `data/us-ivf-cost-by-state-2027.csv` (51 jurisdictions), `data/us-ivf-clinic-prices-2027.csv` (153 posted clinics), `data/us-ivf-medication-cash-prices-2027.csv` (36 verified cash prices including TrumpRx.gov).
+
