@@ -25,6 +25,10 @@ A fertility clinic's advertised base fee ($9,000 to $14,000 typically) usually c
    - [IVF Financing & Out-of-Pocket Calculator (full 36/60/84-mo scenarios & cash-lab options)](https://ivfcost.co/tools/ivf-financing-out-of-pocket-calculator?utm_source=github_readme&utm_medium=tool&utm_campaign=ivf-budget-dist)
    - [Check a Clinic's Written IVF Quote](https://ivfcost.co/ivf-quote-check?utm_source=github_readme&utm_medium=tool&utm_campaign=ivf-budget-dist)
    - [Printable PDF & Excel Quote Comparison Sheet](https://ivfcost.co/printables/ivf-cost-comparison-sheet?utm_source=github_readme&utm_medium=tool&utm_campaign=ivf-budget-dist)
+   - [January 2027 IVF Coverage-Gap Estimator (Progyny, Carrot, Maven, 2027 state mandates & HSA/FSA)](https://ivfcost.co/tools/2027-ivf-coverage-gap-estimator?utm_source=github_readme&utm_medium=tool&utm_campaign=ivf-budget-dist)
+   - [2027 Egg Freezing Cost, Storage & Employer Benefit-Gap Calculator](https://ivfcost.co/tools/2027-egg-freezing-cost-benefit-calculator?utm_source=github_readme&utm_medium=tool&utm_campaign=ivf-budget-dist)
+   - [IVF Insurance Prior-Auth Denial Appeal Builder & Statutory Deadlines](https://ivfcost.co/ivf-insurance-appeal?utm_source=github_readme&utm_medium=tool&utm_campaign=ivf-budget-dist)
+   - [Baseline AMH & Cash-Pay Hormone Workup Comparison (state-filtered)](https://ivfcost.co/amh-levels-by-age?utm_source=github_readme&utm_medium=tool&utm_campaign=ivf-budget-dist)
 
 ## Offline spreadsheet template & Firefox add-on
 
