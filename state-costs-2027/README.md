@@ -93,7 +93,7 @@ Verified state-by-state US IVF cycle base prices, statute-checked 2027 state IVF
 | [Washington](https://ivfcost.co/clinics/state/washington?utm_source=github&utm_medium=open-data&utm_campaign=jan2027-state-meds) (WA) | 7 / 13 | $9,500 | $12,500 | $16,680 | No state law |
 | [West Virginia](https://ivfcost.co/clinics/state/west-virginia?utm_source=github&utm_medium=open-data&utm_campaign=jan2027-state-meds) (WV) | 1 / 2 | $12,000 | $12,000 | $12,000 | Some infertility care, not IVF |
 | [Wisconsin](https://ivfcost.co/clinics/state/wisconsin?utm_source=github&utm_medium=open-data&utm_campaign=jan2027-state-meds) (WI) | 5 / 7 | $10,775 | $12,500 | $16,870 | No state law |
-| [Wyoming](https://ivfcost.co/clinics/state/wyoming?utm_source=github&utm_medium=open-data&utm_campaign=jan2027-state-meds) (WY) | 0 / 0 | Not posted | -- | -- | No state law |
+| [Wyoming](https://ivfcost.co/clinics?utm_source=github&utm_medium=open-data&utm_campaign=jan2027-state-meds) (WY) | 0 / 0 | Not posted | -- | -- | No state law |
 
 ## Verified 2027 Fertility Medication Cash Prices
 
