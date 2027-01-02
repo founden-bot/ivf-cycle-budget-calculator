@@ -142,3 +142,13 @@ Licensed under **Creative Commons Attribution 4.0 International (CC BY 4.0)**. P
 `IVFcost.co (2027). 2027 US IVF Cost by State & Medication Cash Prices (Verified Clinic & Pharmacy Dataset). https://ivfcost.co/data`
 
 Live machine-readable JSON feeds and methodology documentation: https://ivfcost.co/data?utm_source=github&utm_medium=open-data&utm_campaign=jan2027-state-meds
+
+## Permanent Mirrors & Citations (CC BY 4.0)
+
+- **Zenodo (CERN Permanent DOI):** [10.5281/zenodo.25888962](https://zenodo.org/records/25888962)
+- **Internet Archive (PDF + Workbook + CSVs):** [ivfcost-2027-us-ivf-cost-by-state-and-medications](https://archive.org/details/ivfcost-2027-us-ivf-cost-by-state-and-medications)
+- **Kaggle Dataset:** [ivfcostco/us-2027-ivf-cost-by-state-and-medications](https://www.kaggle.com/datasets/ivfcostco/us-2027-ivf-cost-by-state-and-medications)
+- **Synapse.org (Sage Bionetworks):** [syn79251386](https://www.synapse.org/Synapse:syn79251386) (state CSV), [syn79251387](https://www.synapse.org/Synapse:syn79251387) (clinic CSV), [syn79251388](https://www.synapse.org/Synapse:syn79251388) (medication CSV), [syn79251389](https://www.synapse.org/Synapse:syn79251389) (PDF report)
+- **OpenML:** [Dataset 48782](https://www.openml.org/d/48782) (50-state + DC IVF costs) & [Dataset 48783](https://www.openml.org/d/48783) (fertility medication cash prices)
+- **DoltHub SQL Database:** [ivfcostco/us-ivf-cost-by-state-2027](https://www.dolthub.com/repositories/ivfcostco/us-ivf-cost-by-state-2027)
+- **DANS Data Station Life Sciences:** `doi:10.17026/LS/Z6ZT95`
