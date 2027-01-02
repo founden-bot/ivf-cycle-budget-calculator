@@ -854,7 +854,7 @@
       "insurance_law_kind": "none",
       "insurance_law_label": "No state law",
       "insurance_mandate_scope": "No state IVF insurance mandate; employer self-funded or fully-insured benefits may still cover IVF.",
-      "ivfcost_state_url": "https://ivfcost.co/clinics/state/wyoming"
+      "ivfcost_state_url": "https://ivfcost.co/clinics"
     }
   ],
   "medications": [
